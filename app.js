@@ -625,6 +625,102 @@
     }
   });
 
+  function initSnow() {
+    const canvas = document.getElementById('snow-canvas');
+    if (!canvas) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const sCtx = canvas.getContext('2d');
+    if (!sCtx) return;
+
+    const stage = canvas.parentElement;
+    let width = 0;
+    let height = 0;
+    const flakes = [];
+    const FLAKE_COUNT = 34;
+
+    function resizeSnow() {
+      const rect = stage.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(1, Math.round(rect.width));
+      height = Math.max(1, Math.round(rect.height));
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function createFlake(randomY) {
+      const isStar = Math.random() < 0.22;
+      const isGold = Math.random() < 0.35;
+      return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : -10,
+        r: isStar ? 2.6 + Math.random() * 1.4 : 1.4 + Math.random() * 1.8,
+        speed: 0.35 + Math.random() * 0.55,
+        drift: 0.18 + Math.random() * 0.28,
+        phase: Math.random() * Math.PI * 2,
+        isStar,
+        color: isGold ? 'rgba(158, 123, 59, 0.26)' : 'rgba(21, 59, 43, 0.18)'
+      };
+    }
+
+    resizeSnow();
+    for (let i = 0; i < FLAKE_COUNT; i += 1) {
+      flakes.push(createFlake(true));
+    }
+
+    function drawStarFlake(x, y, r, color) {
+      sCtx.strokeStyle = color;
+      sCtx.lineWidth = 1;
+      sCtx.beginPath();
+      for (let i = 0; i < 3; i += 1) {
+        const a = (i * Math.PI) / 3;
+        sCtx.moveTo(x - Math.cos(a) * r, y - Math.sin(a) * r);
+        sCtx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r);
+      }
+      sCtx.stroke();
+    }
+
+    let lastTime = performance.now();
+    function tick(now) {
+      const dt = Math.min((now - lastTime) / 16.67, 2.5);
+      lastTime = now;
+
+      sCtx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < flakes.length; i += 1) {
+        const f = flakes[i];
+        f.phase += 0.012 * dt;
+        f.y += f.speed * dt;
+        f.x += Math.sin(f.phase) * f.drift * dt;
+
+        if (f.y > height + 10) {
+          flakes[i] = createFlake(false);
+          continue;
+        }
+        if (f.x < -10) f.x = width + 8;
+        if (f.x > width + 10) f.x = -8;
+
+        if (f.isStar) {
+          drawStarFlake(f.x, f.y, f.r, f.color);
+        } else {
+          sCtx.fillStyle = f.color;
+          sCtx.beginPath();
+          sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          sCtx.fill();
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    window.addEventListener('resize', resizeSnow);
+    requestAnimationFrame(tick);
+  }
+
   setupDialogFallbacks();
   updateUI();
+  initSnow();
 })();

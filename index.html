@@ -12,6 +12,40 @@
 <body>
   <div class="app">
     <main class="stage" aria-label="Игровая зона рулетки">
+      <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+      <svg class="garland garland-left" viewBox="0 0 210 54" aria-hidden="true">
+        <path d="M0,4 Q95,52 210,12" fill="none" stroke="#153B2B" stroke-width="1.2" />
+        <g>
+          <rect x="28" y="17" width="4" height="4" fill="#153B2B" />
+          <circle class="bulb bulb-a" cx="30" cy="24" r="3.5" fill="#9E7B3B" />
+          <rect x="64" y="29" width="4" height="4" fill="#153B2B" />
+          <circle class="bulb bulb-b" cx="66" cy="36" r="3.5" fill="#A64636" />
+          <rect x="102" y="34" width="4" height="4" fill="#153B2B" />
+          <circle class="bulb bulb-c" cx="104" cy="41" r="3.5" fill="#2A6B4E" />
+          <rect x="140" y="31" width="4" height="4" fill="#153B2B" />
+          <circle class="bulb bulb-a" cx="142" cy="38" r="3.5" fill="#9E7B3B" />
+          <rect x="176" y="22" width="4" height="4" fill="#153B2B" />
+          <circle class="bulb bulb-b" cx="178" cy="29" r="3.5" fill="#A64636" />
+        </g>
+      </svg>
+
+      <svg class="garland garland-right" viewBox="0 0 210 54" aria-hidden="true">
+        <path d="M0,12 Q115,52 210,4" fill="none" stroke="#153B2B" stroke-width="1.2" />
+        <g>
+          <rect x="30" y="22" width="4" height="4" fill="#153B2B" />
+          <circle class="bulb bulb-c" cx="32" cy="29" r="3.5" fill="#2A6B4E" />
+          <rect x="66" y="31" width="4" height="4" fill="#153B2B" />
+          <circle class="bulb bulb-a" cx="68" cy="38" r="3.5" fill="#9E7B3B" />
+          <rect x="104" y="34" width="4" height="4" fill="#153B2B" />
+          <circle class="bulb bulb-b" cx="106" cy="41" r="3.5" fill="#A64636" />
+          <rect x="142" y="29" width="4" height="4" fill="#153B2B" />
+          <circle class="bulb bulb-a" cx="144" cy="36" r="3.5" fill="#9E7B3B" />
+          <rect x="178" y="17" width="4" height="4" fill="#153B2B" />
+          <circle class="bulb bulb-c" cx="180" cy="24" r="3.5" fill="#2A6B4E" />
+        </g>
+      </svg>
+
       <header class="stage-header">
         <div class="title-block">
           <p class="eyebrow">
