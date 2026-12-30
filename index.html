@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Розыгрыш подарков</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app">
+    <main class="stage" aria-label="Игровая зона рулетки">
+      <header class="stage-header">
+        <div class="title-block">
+          <h1 class="title">Розыгрыш подарков</h1>
+          <p class="counter" id="remaining-counter" aria-live="polite">Осталось: 30 из 30</p>
+        </div>
+        <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="true">Звук: вкл</button>
+      </header>
+
+      <section class="wheel-section" aria-label="Колесо рулетки">
+        <div class="wheel-frame" id="wheel-frame">
+          <svg class="pointer" viewBox="0 0 40 34" width="40" height="34" aria-hidden="true">
+            <polygon points="20,34 0,0 40,0" fill="#153B2B" />
+          </svg>
+          <canvas id="wheel-canvas" width="900" height="900" aria-label="Колесо с оставшимися номерами подарков"></canvas>
+        </div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <p class="empty-title">Все подарки разыграны</p>
+          <p class="empty-subtitle">Итоги закреплены в списке справа.</p>
+        </div>
+      </section>
+
+      <form class="control-form" id="spin-form" novalidate>
+        <div class="field-group">
+          <label class="visually-hidden" for="participant-input">Имя участника</label>
+          <input
+            type="text"
+            id="participant-input"
+            name="participant"
+            placeholder="Имя участника"
+            autocomplete="off"
+            maxlength="60"
+            aria-describedby="input-error"
+          >
+          <p class="input-error" id="input-error" aria-live="polite"></p>
+        </div>
+        <button type="submit" class="spin-button" id="spin-button">Крутить</button>
+      </form>
+    </main>
+
+    <aside class="results-panel" aria-label="Результаты розыгрыша">
+      <div class="results-header">
+        <h2 class="results-title">Результаты</h2>
+        <span class="results-count" id="results-count">0 / 30</span>
+      </div>
+
+      <div class="results-scroll" id="results-scroll">
+        <p class="results-empty" id="results-empty">Пока нет записей</p>
+        <ol class="results-list" id="results-list"></ol>
+      </div>
+
+      <footer class="results-footer">
+        <button type="button" class="utility-button" id="undo-button" disabled>Отменить последний</button>
+        <button type="button" class="utility-button" id="copy-button" disabled>Скопировать</button>
+        <button type="button" class="utility-button utility-danger" id="reset-button" disabled>Сбросить всё</button>
+      </footer>
+    </aside>
+  </div>
+
+  <dialog id="result-dialog" closedby="any" aria-labelledby="result-dialog-title">
+    <form method="dialog" class="dialog-content">
+      <h1 id="result-dialog-title" class="dialog-kicker">Выпал подарок</h1>
+      <p class="dialog-number" id="result-gift-number">0</p>
+      <p class="dialog-winner" id="result-winner-name"></p>
+      <div class="dialog-actions">
+        <button type="submit" value="ok" class="spin-button" autofocus>Дальше</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="reset-dialog" closedby="any" aria-labelledby="reset-dialog-title">
+    <form method="dialog" class="dialog-content">
+      <h1 id="reset-dialog-title" class="dialog-heading">Сбросить все результаты?</h1>
+      <p class="dialog-text">Список победителей очистится, и все 30 номеров вернутся на колесо.</p>
+      <div class="dialog-actions dialog-actions-row">
+        <button type="submit" value="cancel" class="utility-button dialog-secondary" autofocus>Отмена</button>
+        <button type="submit" value="confirm" class="utility-button dialog-danger">Сбросить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
