@@ -7,14 +7,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=3">
 </head>
 <body>
   <div class="app">
     <main class="stage" aria-label="Игровая зона рулетки">
       <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
 
-      <svg class="garland garland-left" viewBox="0 0 210 54" aria-hidden="true">
+      <svg class="garland garland-left" viewBox="0 0 210 54" width="196" height="50" aria-hidden="true">
         <path d="M0,4 Q95,52 210,12" fill="none" stroke="#153B2B" stroke-width="1.2" />
         <g>
           <rect x="28" y="17" width="4" height="4" fill="#153B2B" />
@@ -30,7 +30,7 @@
         </g>
       </svg>
 
-      <svg class="garland garland-right" viewBox="0 0 210 54" aria-hidden="true">
+      <svg class="garland garland-right" viewBox="0 0 210 54" width="196" height="50" aria-hidden="true">
         <path d="M0,12 Q115,52 210,4" fill="none" stroke="#153B2B" stroke-width="1.2" />
         <g>
           <rect x="30" y="22" width="4" height="4" fill="#153B2B" />
@@ -151,6 +151,6 @@
     </form>
   </dialog>
 
-  <script src="./app.js" defer></script>
+  <script src="./app.js?v=3" defer></script>
 </body>
 </html>
