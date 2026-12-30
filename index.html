@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Розыгрыш подарков</title>
+  <title>Праздничная лотерея</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -14,23 +14,43 @@
     <main class="stage" aria-label="Игровая зона рулетки">
       <header class="stage-header">
         <div class="title-block">
-          <h1 class="title">Розыгрыш подарков</h1>
-          <p class="counter" id="remaining-counter" aria-live="polite">Осталось: 30 из 30</p>
+          <p class="eyebrow">
+            <svg class="star-mark" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+              <polygon points="8,0 9.6,6.4 16,8 9.6,9.6 8,16 6.4,9.6 0,8 6.4,6.4" fill="#9E7B3B" />
+            </svg>
+            Новый год
+          </p>
+          <div class="title-row">
+            <h1 class="title">Праздничная лотерея</h1>
+            <p class="counter" id="remaining-counter" aria-live="polite">Осталось: 30 из 30</p>
+          </div>
         </div>
         <button type="button" class="sound-toggle" id="sound-toggle" aria-pressed="true">Звук: вкл</button>
       </header>
 
       <section class="wheel-section" aria-label="Колесо рулетки">
         <div class="wheel-frame" id="wheel-frame">
-          <svg class="pointer" viewBox="0 0 40 34" width="40" height="34" aria-hidden="true">
-            <polygon points="20,34 0,0 40,0" fill="#153B2B" />
+          <span class="corner corner-tl" aria-hidden="true"></span>
+          <span class="corner corner-tr" aria-hidden="true"></span>
+          <span class="corner corner-bl" aria-hidden="true"></span>
+          <span class="corner corner-br" aria-hidden="true"></span>
+
+          <svg class="pointer" viewBox="0 0 40 36" width="40" height="36" aria-hidden="true">
+            <polygon points="20,36 0,0 40,0" fill="#153B2B" />
+            <polygon points="20,27 7,4 33,4" fill="#9E7B3B" />
+            <polygon points="20,22 12,7 28,7" fill="#153B2B" />
           </svg>
           <canvas id="wheel-canvas" width="900" height="900" aria-label="Колесо с оставшимися номерами подарков"></canvas>
         </div>
 
         <div class="empty-state" id="empty-state" hidden>
-          <p class="empty-title">Все подарки разыграны</p>
-          <p class="empty-subtitle">Итоги закреплены в списке справа.</p>
+          <div class="empty-inner">
+            <svg class="empty-star" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <polygon points="12,0 14.3,9.7 24,12 14.3,14.3 12,24 9.7,14.3 0,12 9.7,9.7" fill="#9E7B3B" />
+            </svg>
+            <p class="empty-title">Все подарки разыграны</p>
+            <p class="empty-subtitle">Итоги праздничной лотереи закреплены в списке справа.</p>
+          </div>
         </div>
       </section>
 
@@ -64,17 +84,21 @@
       </div>
 
       <footer class="results-footer">
-        <button type="button" class="utility-button" id="undo-button" disabled>Отменить последний</button>
-        <button type="button" class="utility-button" id="copy-button" disabled>Скопировать</button>
-        <button type="button" class="utility-button utility-danger" id="reset-button" disabled>Сбросить всё</button>
+        <button type="button" class="utility-button" id="undo-button" title="Отменить последний результат" disabled>Отменить</button>
+        <button type="button" class="utility-button" id="copy-button" title="Скопировать список результатов" disabled>Скопировать</button>
+        <button type="button" class="utility-button utility-danger" id="reset-button" title="Сбросить все результаты" disabled>Сбросить всё</button>
       </footer>
     </aside>
   </div>
 
   <dialog id="result-dialog" closedby="any" aria-labelledby="result-dialog-title">
-    <form method="dialog" class="dialog-content">
+    <form method="dialog" class="dialog-content dialog-framed">
+      <svg class="dialog-star" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <polygon points="12,0 14.3,9.7 24,12 14.3,14.3 12,24 9.7,14.3 0,12 9.7,9.7" fill="#9E7B3B" />
+      </svg>
       <h1 id="result-dialog-title" class="dialog-kicker">Выпал подарок</h1>
       <p class="dialog-number" id="result-gift-number">0</p>
+      <div class="dialog-rule" aria-hidden="true"></div>
       <p class="dialog-winner" id="result-winner-name"></p>
       <div class="dialog-actions">
         <button type="submit" value="ok" class="spin-button" autofocus>Дальше</button>
@@ -83,7 +107,7 @@
   </dialog>
 
   <dialog id="reset-dialog" closedby="any" aria-labelledby="reset-dialog-title">
-    <form method="dialog" class="dialog-content">
+    <form method="dialog" class="dialog-content dialog-framed">
       <h1 id="reset-dialog-title" class="dialog-heading">Сбросить все результаты?</h1>
       <p class="dialog-text">Список победителей очистится, и все 30 номеров вернутся на колесо.</p>
       <div class="dialog-actions dialog-actions-row">

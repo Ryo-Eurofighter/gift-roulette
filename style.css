@@ -4,9 +4,11 @@
   --green-dark: #153B2B;
   --green-accent: #2A6B4E;
   --sector-light: #E2E7D9;
+  --gold: #9E7B3B;
+  --gold-soft: rgba(158, 123, 59, 0.45);
   --ink-light: #F4F5F0;
   --border-strong: #153B2B;
-  --border-subtle: rgba(21, 59, 43, 0.25);
+  --border-subtle: rgba(21, 59, 43, 0.22);
   --danger: #8F2D22;
   --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-sans: "Golos Text", system-ui, -apple-system, sans-serif;
@@ -66,42 +68,76 @@ input {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   height: 100vh;
-  padding: 24px 36px 28px;
+  padding: 20px 36px 24px;
   min-width: 0;
   min-height: 0;
-  gap: 16px;
+  gap: 14px;
+  border-top: 3px solid var(--green-dark);
 }
 
 .stage-header {
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
+  border-bottom: 1px solid var(--gold);
+  padding-bottom: 12px;
+  position: relative;
+}
+
+.stage-header::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
   border-bottom: 1px solid var(--border-subtle);
-  padding-bottom: 14px;
 }
 
 .title-block {
   display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.star-mark {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.title-row {
+  display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 12px 24px;
-  min-width: 0;
+  gap: 8px 22px;
 }
 
 .title {
   margin: 0;
   font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+  font-size: clamp(1.55rem, 2.5vw, 2.25rem);
   font-weight: 600;
-  line-height: 1.1;
+  line-height: 1.08;
   letter-spacing: -0.01em;
   color: var(--green-dark);
 }
 
 .counter {
   margin: 0;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   font-weight: 500;
   color: var(--green-accent);
   font-variant-numeric: tabular-nums;
@@ -113,7 +149,7 @@ input {
   border: 1px solid var(--border-strong);
   color: var(--green-dark);
   padding: 7px 14px;
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
@@ -138,15 +174,55 @@ input {
 
 .wheel-frame {
   position: relative;
-  width: min(100%, 66vh, 620px);
+  width: min(100%, 64vh, 600px);
   aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: 10px;
 }
 
 .wheel-frame[hidden] {
   display: none;
+}
+
+/* Delicate print-style corner brackets around the wheel */
+.corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  pointer-events: none;
+  border-color: var(--gold);
+  border-style: solid;
+  border-width: 0;
+}
+
+.corner-tl {
+  top: 0;
+  left: 0;
+  border-top-width: 1px;
+  border-left-width: 1px;
+}
+
+.corner-tr {
+  top: 0;
+  right: 0;
+  border-top-width: 1px;
+  border-right-width: 1px;
+}
+
+.corner-bl {
+  bottom: 0;
+  left: 0;
+  border-bottom-width: 1px;
+  border-left-width: 1px;
+}
+
+.corner-br {
+  bottom: 0;
+  right: 0;
+  border-bottom-width: 1px;
+  border-right-width: 1px;
 }
 
 .pointer {
@@ -155,7 +231,7 @@ input {
   left: 50%;
   transform: translateX(-50%);
   width: 34px;
-  height: 28px;
+  height: 30px;
   z-index: 2;
   pointer-events: none;
 }
@@ -167,8 +243,7 @@ input {
 }
 
 .empty-state {
-  text-align: center;
-  padding: 48px 36px;
+  padding: 10px;
   border: 1px solid var(--border-strong);
   background-color: var(--bg-panel);
   max-width: 460px;
@@ -176,6 +251,17 @@ input {
 
 .empty-state[hidden] {
   display: none;
+}
+
+.empty-inner {
+  text-align: center;
+  padding: 40px 36px;
+  border: 1px solid var(--gold);
+}
+
+.empty-star {
+  display: block;
+  margin: 0 auto 14px;
 }
 
 .empty-title {
@@ -208,7 +294,7 @@ input {
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 #participant-input {
@@ -229,7 +315,7 @@ input {
 
 #participant-input:focus {
   outline: none;
-  border-color: var(--green-accent);
+  border-color: var(--gold);
   background-color: var(--bg-panel);
 }
 
@@ -260,14 +346,14 @@ input {
   color: var(--ink-light);
   font-size: 1rem;
   font-weight: 500;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
   cursor: pointer;
   transition: background-color 140ms ease, border-color 140ms ease;
 }
 
 .spin-button:hover:not(:disabled) {
   background-color: var(--green-dark);
-  border-color: var(--green-dark);
+  border-color: var(--gold);
 }
 
 .spin-button:focus-visible {
@@ -288,6 +374,7 @@ input {
   margin: 0;
   background-color: var(--bg-panel);
   border-left: 1px solid var(--border-strong);
+  border-top: 3px solid var(--gold);
   min-width: 0;
   min-height: 0;
 }
@@ -313,7 +400,7 @@ input {
 .results-count {
   font-size: 0.88rem;
   font-weight: 500;
-  color: var(--green-accent);
+  color: var(--gold);
   font-variant-numeric: tabular-nums;
 }
 
@@ -352,7 +439,7 @@ input {
 
 .result-order {
   font-size: 0.8rem;
-  color: rgba(21, 59, 43, 0.55);
+  color: var(--gold);
   font-variant-numeric: tabular-nums;
 }
 
@@ -366,7 +453,7 @@ input {
 
 .result-gift {
   font-family: var(--font-serif);
-  font-size: 1.08rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: var(--green-dark);
   font-variant-numeric: tabular-nums;
@@ -377,9 +464,10 @@ input {
 .results-footer {
   flex: 0 0 auto;
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 14px 20px 18px;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 16px 16px;
   border-top: 1px solid var(--border-strong);
   background-color: var(--bg-panel);
 }
@@ -389,9 +477,10 @@ input {
   background: transparent;
   border: 1px solid var(--border-subtle);
   color: var(--green-dark);
-  padding: 7px 11px;
-  font-size: 0.82rem;
+  padding: 7px 10px;
+  font-size: 0.79rem;
   font-weight: 500;
+  white-space: nowrap;
   cursor: pointer;
 }
 
@@ -411,13 +500,13 @@ input {
   border-color: rgba(143, 45, 34, 0.35);
 }
 
-/* Native flat dialogs */
+/* Native flat dialogs with double-line print frame */
 dialog {
-  padding: 0;
+  padding: 8px;
   border: 1px solid var(--border-strong);
   background-color: var(--bg-main);
   color: var(--green-dark);
-  width: min(92vw, 420px);
+  width: min(92vw, 430px);
 }
 
 dialog:modal {
@@ -425,28 +514,37 @@ dialog:modal {
 }
 
 dialog::backdrop {
-  background-color: rgba(21, 59, 43, 0.48);
+  background-color: rgba(21, 59, 43, 0.5);
   overflow: hidden;
   overscroll-behavior: contain;
 }
 
 .dialog-content {
-  padding: 32px 28px 28px;
+  padding: 28px 26px 26px;
   text-align: center;
+}
+
+.dialog-framed {
+  border: 1px solid var(--gold);
+}
+
+.dialog-star {
+  display: block;
+  margin: 0 auto 10px;
 }
 
 .dialog-kicker {
   margin: 0 0 8px;
   font-family: var(--font-sans);
-  font-size: 0.88rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--green-accent);
 }
 
 .dialog-number {
-  margin: 0 0 10px;
+  margin: 0;
   font-family: var(--font-serif);
   font-size: clamp(4.2rem, 11vw, 5.8rem);
   font-weight: 700;
@@ -455,8 +553,15 @@ dialog::backdrop {
   font-variant-numeric: tabular-nums;
 }
 
+.dialog-rule {
+  width: 56px;
+  height: 1px;
+  background-color: var(--gold);
+  margin: 14px auto 14px;
+}
+
 .dialog-winner {
-  margin: 0 0 26px;
+  margin: 0 0 24px;
   font-size: 1.2rem;
   font-weight: 500;
   color: var(--green-dark);
@@ -507,11 +612,11 @@ dialog::backdrop {
   }
 
   .stage {
-    padding: 18px 20px 20px;
+    padding: 16px 20px 18px;
   }
 
   .wheel-frame {
-    width: min(100%, 58vh, 480px);
+    width: min(100%, 56vh, 470px);
   }
 }
 
@@ -523,12 +628,13 @@ dialog::backdrop {
 
   .stage {
     height: 62vh;
-    padding: 14px 16px;
-    gap: 10px;
+    padding: 12px 16px;
+    gap: 8px;
   }
 
   .wheel-frame {
-    width: min(100%, 38vh, 340px);
+    width: min(100%, 36vh, 330px);
+    padding: 6px;
   }
 
   .control-form {
@@ -560,6 +666,7 @@ dialog::backdrop {
   }
 
   .results-footer {
+    flex-wrap: wrap;
     padding: 10px 16px;
   }
 }

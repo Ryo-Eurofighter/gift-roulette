@@ -9,6 +9,7 @@
     dark: '#153B2B',
     accent: '#2A6B4E',
     light: '#E2E7D9',
+    gold: '#9E7B3B',
     inkLight: '#F4F5F0',
     inkDark: '#153B2B',
     bgMain: '#F4F5F0'
@@ -253,23 +254,59 @@
       ctx.restore();
     }
 
-    // Outer crisp border ring
+    // Outer crisp double ring (pine + brass foil)
     ctx.beginPath();
     ctx.arc(0, 0, radius, 0, Math.PI * 2);
     ctx.strokeStyle = COLORS.dark;
-    ctx.lineWidth = Math.max(2, width * 0.0038);
+    ctx.lineWidth = Math.max(2.5, width * 0.0044);
     ctx.stroke();
 
-    // Small flat center hub
+    const brassRingRadius = radius - Math.max(6, width * 0.011);
+    ctx.beginPath();
+    ctx.arc(0, 0, brassRingRadius, 0, Math.PI * 2);
+    ctx.strokeStyle = COLORS.gold;
+    ctx.lineWidth = Math.max(1.2, width * 0.002);
+    ctx.stroke();
+
+    // Small flat brass studs at sector dividers
     if (count > 1) {
-      const hubRadius = Math.max(12, radius * 0.085);
+      const studRadius = Math.max(2.2, width * 0.0042);
+      for (let i = 0; i < count; i += 1) {
+        const angle = i * sliceAngle;
+        const sx = Math.cos(angle) * brassRingRadius;
+        const sy = Math.sin(angle) * brassRingRadius;
+        ctx.beginPath();
+        ctx.arc(sx, sy, studRadius, 0, Math.PI * 2);
+        ctx.fillStyle = COLORS.gold;
+        ctx.fill();
+      }
+    }
+
+    // Flat center medallion with 8-point geometric star
+    if (count > 1) {
+      const hubRadius = Math.max(18, radius * 0.115);
       ctx.beginPath();
       ctx.arc(0, 0, hubRadius, 0, Math.PI * 2);
-      ctx.fillStyle = COLORS.bgMain;
+      ctx.fillStyle = COLORS.dark;
       ctx.fill();
-      ctx.strokeStyle = COLORS.dark;
-      ctx.lineWidth = Math.max(2, width * 0.0032);
+      ctx.strokeStyle = COLORS.gold;
+      ctx.lineWidth = Math.max(2, width * 0.003);
       ctx.stroke();
+
+      const outerR = hubRadius * 0.62;
+      const innerR = hubRadius * 0.22;
+      ctx.beginPath();
+      for (let i = 0; i < 8; i += 1) {
+        const a = (i * Math.PI) / 4;
+        const r = i % 2 === 0 ? outerR : innerR;
+        const x = Math.cos(a) * r;
+        const y = Math.sin(a) * r;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = COLORS.gold;
+      ctx.fill();
     }
 
     ctx.restore();
